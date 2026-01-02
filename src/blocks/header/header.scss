@@ -1,0 +1,16 @@
+// src/blocks/header/header.scss
+
+// Подключаем переменные и миксины
+// "as *" позволяет использовать их без префикса (как раньше), 
+// но лучше использовать неймспейсы (например "v.$color").
+@use "../../scss/vars" as v;
+@use "../../scss/mixins" as m;
+
+.header {
+    background-color: v.$main-color; // Обращение через неймспейс "v"
+    color: #fff;
+    
+    &__container {
+        @include m.flex-center; // Обращение к миксину через "m"
+    }
+}

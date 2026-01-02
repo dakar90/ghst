@@ -1,0 +1,15 @@
+// src/scss/style.scss
+
+// 1. Сначала загружаем "общие" стили (reset, fonts), если они есть
+// @use "base/reset";
+
+// 2. Затем подключаем блоки
+@use "../blocks/header/header";
+@use "../blocks/footer/footer";
+
+// Если нужно что-то написать прямо здесь, используя переменные:
+@use "vars" as v;
+
+body {
+    font-family: v.$font-stack;
+}

@@ -1,0 +1,30 @@
+# Зависимости (Node modules)
+node_modules/
+
+# Результат сборки (папка dist создается автосборщиком)
+dist/
+
+# Логи ошибок npm/yarn
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Системные файлы Mac/Windows (мусор)
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Временные файлы редакторов кода (VS Code, WebStorm, Sublime)
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+
+# Кэш Sass (если вдруг появится)
+.sass-cache/
+
+# Файлы окружения (если будешь использовать env переменные)
+.env
+.env.local
