@@ -1,7 +1,6 @@
-// src/scss/style.scss
-
 // 1. Сначала загружаем "общие" стили (reset, fonts), если они есть
 // @use "base/reset";
+@use "fonts"; // Подключаем шрифты (файл _fonts.scss)
 
 // 2. Затем подключаем блоки
 @use "../blocks/header/header";

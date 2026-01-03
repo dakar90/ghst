@@ -1,5 +1,5 @@
 import gulp from 'gulp';
-import dartSass from 'sass';
+import * as dartSass from 'sass';
 import gulpSass from 'gulp-sass';
 import fileInclude from 'gulp-file-include';
 import autoPrefixer from 'gulp-autoprefixer';
@@ -8,6 +8,8 @@ import concat from 'gulp-concat';
 import uglify from 'gulp-uglify-es';
 import browserSync from 'browser-sync';
 import { deleteAsync } from 'del';
+import ttf2woff from 'gulp-ttf2woff';
+import ttf2woff2 from 'gulp-ttf2woff2';
 
 const { src, dest, watch, parallel, series } = gulp;
 const scss = gulpSass(dartSass);
@@ -29,6 +31,10 @@ const paths = {
         src: 'src/js/**/*.js',
         dest: 'dist/js/',
         watch: 'src/js/**/*.js'
+    },
+    fonts: {
+        src: 'src/fonts/*.ttf',
+        dest: 'dist/fonts/'
     },
     images: {
         src: 'src/img/**/*',
@@ -72,13 +78,26 @@ function scripts() {
         .pipe(bs.stream());
 }
 
-// 5. Перенос картинок (можно добавить сжатие, если нужно)
+// 5. Обработка шрифтов
+function fonts() {
+    return src(paths.fonts.src, { 
+        encoding: false, // ВАЖНО: Отключаем обработку кодировки
+        removeBOM: false 
+    })
+        .pipe(ttf2woff2()) // Делаем woff2
+        .pipe(dest(paths.fonts.dest)) // Сохраняем woff2
+        .pipe(src(paths.fonts.src, { encoding: false, removeBOM: false })) // Заново берем исходники для woff
+        .pipe(ttf2woff()) // Делаем woff
+        .pipe(dest(paths.fonts.dest)); // Сохраняем woff
+}
+
+// 6. Перенос картинок (можно добавить сжатие, если нужно)
 function images() {
     return src(paths.images.src)
         .pipe(dest(paths.images.dest));
 }
 
-// 6. Локальный сервер и слежение за файлами
+// 7. Локальный сервер и слежение за файлами
 function monitoring() {
     bs.init({
         server: {
@@ -95,6 +114,6 @@ function monitoring() {
 
 // Сценарии выполнения
 // 'build' - для продакшена (очистить и собрать)
-export const build = series(clean, parallel(html, styles, scripts, images));
+export const build = series(clean, parallel(html, styles, scripts, fonts, images));
 // 'default' - для разработки (собрать и запустить слежение)
 export default series(build, monitoring);
